@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: bitcoin
 name: HashForge
-version: "0.1.11"
+version: "0.1.12"
 tagline: Run your own Bitcoin mining pool, solo or shared
 description: >-
   HashForge is an open-source Bitcoin mining pool that runs on your own node. Point your miners at your
@@ -36,10 +36,10 @@ description: >-
   On umbrelOS a shared pool pays at most ten miners in each block, the ten with the most work, so that
   its blocks always fit within the space your Bitcoin node reserves for them.
 releaseNotes: >-
-  The hashrate chart is redrawn so it can be read on a phone, and it now marks when each block was
-  found and when the best share came in. Every pool's and miner's page shows the chance of a block at
-  its live hashrate, and a new Calculator page gives the same figures for any hashrate. The header is
-  tidier on phones.
+  Coming back to a page is much quicker, above all on a phone: the page retries several times a second
+  in the first moments after you return. "Reconnecting…" is now a small notice at the foot of the
+  screen that leaves the figures readable. A page left in the background is kept for 30 minutes and
+  shows fresh figures the moment you return.
 
 developer: Owen Ashurst
 website: https://github.com/owenashurst/HashForge

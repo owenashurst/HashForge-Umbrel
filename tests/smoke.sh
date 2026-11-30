@@ -85,6 +85,15 @@ wait_for_pool || fail "the pool did not answer within three minutes"
 pools="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${SMOKE_WEB_PORT}/api/pools")"
 grep --quiet '"solo"' <<< "$pools" || fail "the solo pool is missing from /api/pools: $pools"
 
+# Apps read the pool's version from its API and compare it with the version the store lists, so the pinned
+# image must be the one the package says it is. Skipped when another image was asked for.
+if [ -z "$pool_image" ]; then
+    listed="$(sed -n 's/^version: *"\(.*\)"$/\1/p' "$app/umbrel-app.yml")"
+    reported="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${SMOKE_WEB_PORT}/api/version")" || fail "the pool did not report its version"
+    grep --quiet "\"version\":\"${listed}\"" <<< "$reported" \
+        || fail "umbrel-app.yml lists version ${listed} but the pinned image reports ${reported}"
+fi
+
 connect="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${SMOKE_WEB_PORT}/connect")" || fail "the Connect page did not load"
 # Only the host and port are matched: the page writes the "+" of stratum+tcp as an HTML entity.
 grep --quiet '//umbrel.local:3342' <<< "$connect"     || fail "the Connect page does not show the Umbrel's address and the solo port; it shows: $(grep --only-matching 'tcp://[^<]*' <<< "$connect" | head -n 5)"

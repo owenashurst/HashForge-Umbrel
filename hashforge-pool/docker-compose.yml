@@ -11,7 +11,7 @@ services:
 
   pool:
     # Replace the tag and digest together when releasing; see the repository README.
-    image: ghcr.io/owenashurst/hashforge:0.1.14@sha256:3446447f32ca9541b97f28a98e5bc8e7d865fb0fb16b737502defd25e1b4c47a
+    image: ghcr.io/owenashurst/hashforge:0.1.15@sha256:651523b77974390800fa3dca7eb49031093da26377b7a56bd476fba8d0367a09
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s

@@ -11,7 +11,7 @@ services:
 
   pool:
     # Replace the tag and digest together when releasing; see the repository README.
-    image: ghcr.io/owenashurst/hashforge:0.1.15@sha256:651523b77974390800fa3dca7eb49031093da26377b7a56bd476fba8d0367a09
+    image: ghcr.io/owenashurst/hashforge:0.1.16@sha256:52622ba9c0026df35f62c2e88181362ce5484e1bb6797a80bbaac396d5a9a5ee
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s
@@ -54,6 +54,9 @@ services:
       Mining__Pools__0__Enabled: "true"
       Mining__Pools__0__Port: 3342
       Mining__Pools__0__FeePercent: 0
+      # Serves the figures for the home screen widgets listed in umbrel-app.yml. umbrelOS fetches them
+      # from this container; through the web port they need the Umbrel login like the pages do.
+      UmbrelWidgets__Enabled: "true"
       # Shown on the pool's "Connect" page as the address miners should use.
       Web__StratumHost: ${DEVICE_DOMAIN_NAME}
       # The admin page is reached through Umbrel's proxy, which sits on Umbrel's app network and asks

@@ -35,6 +35,8 @@ The Bitcoin node is the one your Umbrel already runs; the app does not download 
 - **The web interface** is behind your Umbrel login, like any other Umbrel app. The read-only JSON API
   under `/api` is the exception, so that other apps (a phone app following the pool, say) can read the
   pool's statistics without signing in to Umbrel.
+- **Home screen widgets:** right-click the Umbrel home screen, choose **Edit widgets** and pick from the
+  pool's figures, the fastest workers with their best shares, and the chance of a block.
 
 ## Differences from HashForge on plain Docker
 

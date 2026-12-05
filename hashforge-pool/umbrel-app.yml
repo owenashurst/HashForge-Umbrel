@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: bitcoin
 name: HashForge
-version: "0.1.15"
+version: "0.1.16"
 tagline: Run your own Bitcoin mining pool, solo or shared
 description: >-
   HashForge is an open-source Bitcoin mining pool that runs on your own node. Point your miners at your
@@ -27,6 +27,8 @@ description: >-
 
   - Live statistics for every pool, miner and worker, with hashrate charts and best shares
 
+  - Home screen widgets for the pool's figures, your fastest workers and the chance of a block
+
   - A record of every block found, with links to a public block explorer
 
   - An admin page for adding pools and setting fees, with no files to edit, protected by a password
@@ -36,9 +38,9 @@ description: >-
   On umbrelOS a shared pool pays at most ten miners in each block, the ten with the most work, so that
   its blocks always fit within the space your Bitcoin node reserves for them.
 releaseNotes: >-
-  An address you look up on a pool's page is now saved in your browser and listed under "Find a miner",
-  so you do not have to enter it again. Each one has a Remove button. The list is kept in your browser
-  only, per pool; the pool itself stores none of it.
+  New home screen widgets: the pool's hashrate, workers, best share and blocks found; your fastest
+  workers with their best shares; and the chance of a block. Right-click the Umbrel home screen and
+  choose Edit widgets to add them.
 
 developer: Owen Ashurst
 website: https://github.com/owenashurst/HashForge
@@ -55,6 +57,62 @@ icon: https://raw.githubusercontent.com/owenashurst/HashForge-Umbrel/main/hashfo
 defaultUsername: "admin"
 defaultPassword: ""
 deterministicPassword: true
+
+widgets:
+  - id: "pool"
+    type: "four-stats"
+    refresh: "30s"
+    endpoint: "pool:8080/widgets/umbrel/pool"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Hashrate"
+          text: "109"
+          subtext: "TH/s"
+        - title: "Workers"
+          text: "3"
+        - title: "Best share"
+          text: "396"
+          subtext: "M"
+        - title: "Blocks found"
+          text: "0"
+  - id: "workers"
+    type: "list"
+    refresh: "30s"
+    endpoint: "pool:8080/widgets/umbrel/workers"
+    link: ""
+    example:
+      type: "list"
+      link: ""
+      noItemsText: "No miners yet"
+      items:
+        - text: "105 TH/s · best 396 M"
+          subtext: "Antminer"
+        - text: "3.1 TH/s · best 12.4 M"
+          subtext: "Bitaxe"
+        - text: "1 TH/s · best 2.1 M"
+          subtext: "garage"
+  - id: "chance"
+    type: "three-stats"
+    refresh: "30s"
+    endpoint: "pool:8080/widgets/umbrel/chance"
+    link: ""
+    example:
+      type: "three-stats"
+      link: ""
+      items:
+        - icon: "calendar"
+          subtext: "Per day"
+          text: "1 in 69.6K"
+        - icon: "calendar-event"
+          subtext: "30 days"
+          text: "1 in 2,320"
+        - icon: "calendar-stats"
+          subtext: "Per year"
+          text: "1 in 191"
+
 
 submitter: Owen Ashurst
 submission: https://github.com/owenashurst/HashForge-Umbrel

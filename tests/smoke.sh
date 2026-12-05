@@ -94,6 +94,16 @@ if [ -z "$pool_image" ]; then
         || fail "umbrel-app.yml lists version ${listed} but the pinned image reports ${reported}"
 fi
 
+# Every home screen widget the package lists must be answered, in the layout the package says it is.
+widgets="$(sed -n 's/^ *endpoint: *"pool:8080\(.*\)"$/\1/p' "$app/umbrel-app.yml")"
+[ "$(grep --count . <<< "$widgets")" = "3" ] || fail "expected three widget endpoints in umbrel-app.yml, found: $widgets"
+while read -r path; do
+    id="${path##*/}"
+    layout="$(sed -n "/^  - id: \"${id}\"$/,/^ *endpoint:/s/^    type: *\"\(.*\)\"$/\1/p" "$app/umbrel-app.yml")"
+    answer="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${SMOKE_WEB_PORT}${path}")" || fail "the ${id} widget did not answer at ${path}"
+    grep --quiet "\"type\":\"${layout}\"" <<< "$answer" || fail "the ${id} widget should be a ${layout} widget; it answered: $answer"
+done <<< "$widgets"
+
 connect="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${SMOKE_WEB_PORT}/connect")" || fail "the Connect page did not load"
 # Only the host and port are matched: the page writes the "+" of stratum+tcp as an HTML entity.
 grep --quiet '//umbrel.local:3342' <<< "$connect"     || fail "the Connect page does not show the Umbrel's address and the solo port; it shows: $(grep --only-matching 'tcp://[^<]*' <<< "$connect" | head -n 5)"

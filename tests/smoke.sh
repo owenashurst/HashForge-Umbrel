@@ -104,6 +104,20 @@ while read -r path; do
     grep --quiet "\"type\":\"${layout}\"" <<< "$answer" || fail "the ${id} widget should be a ${layout} widget; it answered: $answer"
 done <<< "$widgets"
 
+# umbrelOS shows the settings the package lists, but quietly leaves out one whose name is not a valid variable
+# name or whose service is not in the compose file, so a mistake would only show up as a missing setting.
+settings="$(sed -n '/^environment:/,/^widgets:/p' "$app/umbrel-app.yml")"
+names="$(sed -n 's/^  - name: *\(.*\)$/\1/p' <<< "$settings")"
+[ -n "$names" ] || fail "umbrel-app.yml lists no settings under environment:"
+[ -z "$(sort <<< "$names" | uniq --repeated)" ] || fail "umbrel-app.yml lists a setting twice: $(sort <<< "$names" | uniq --repeated)"
+while read -r name; do
+    [[ "$name" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || fail "the setting '${name}' is not a valid variable name"
+done <<< "$names"
+[ "$(grep --count '^    services: ' <<< "$settings")" = "$(grep --count . <<< "$names")" ] || fail "every setting needs a services: line"
+while read -r service; do
+    grep --quiet "^  ${service}:$" "$app/docker-compose.yml" || fail "a setting names the service '${service}', which docker-compose.yml does not have"
+done < <(sed -n 's/^    services: *\[\(.*\)\]$/\1/p' <<< "$settings" | tr ',' '\n' | tr --delete ' ')
+
 connect="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${SMOKE_WEB_PORT}/connect")" || fail "the Connect page did not load"
 # Only the host and port are matched: the page writes the "+" of stratum+tcp as an HTML entity.
 grep --quiet '//umbrel.local:3342' <<< "$connect"     || fail "the Connect page does not show the Umbrel's address and the solo port; it shows: $(grep --only-matching 'tcp://[^<]*' <<< "$connect" | head -n 5)"

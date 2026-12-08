@@ -37,6 +37,10 @@ The Bitcoin node is the one your Umbrel already runs; the app does not download 
   pool's statistics without signing in to Umbrel.
 - **Home screen widgets:** right-click the Umbrel home screen, choose **Edit widgets** and pick from the
   pool's figures, the fastest workers with their best shares, and the chance of a block.
+- **Notifications:** the pool can message Discord, or post JSON to a webhook for an automation such as
+  Home Assistant, when a block is found or a best share is set. They are off until you give an address:
+  right-click the app, choose **Settings**, then **Advanced** and **Environment variables**, and fill in
+  what you want under **Suggested by this app**. Saving restarts the app.
 
 ## Differences from HashForge on plain Docker
 
@@ -94,8 +98,8 @@ tests/smoke.sh
 
 This needs Docker and an image called `hashforge-bitcoind`, built from `docker/bitcoind` in the
 HashForge repository. It starts the package with stand-ins for umbrelOS's variables, proxy and Bitcoin
-Node app, then checks that the pool answers, a miner can connect, the databases need their passwords
-and the data survives a restart. Pass an image name as the first argument to test a pool build that has
+Node app, then checks that the pool answers, a miner can connect, the databases need their passwords,
+the settings the package offers are well formed, and the data survives a restart. Pass an image name as the first argument to test a pool build that has
 not been published.
 
 The smoke test catches mistakes in the package early. It is not a test on umbrelOS: install, update,

@@ -58,6 +58,57 @@ defaultUsername: "admin"
 defaultPassword: ""
 deterministicPassword: true
 
+# Settings umbrelOS shows on the app's settings screen. Each value is passed to the pool as an environment
+# variable, and umbrelOS keeps it across updates. The names are the pool's own configuration names.
+# Left empty, a setting does nothing; the defaults shown are only hints. A value the pool cannot read, such
+# as a mistyped address, stops it starting, with the reason in its log.
+environment:
+  - name: Notifications__DiscordWebhookUrl
+    services: [pool]
+    note: >-
+      A Discord webhook URL (https://discord.com/api/webhooks/...). The pool posts a message to it when it
+      finds a block or sets a new best share. Leave empty for no Discord messages.
+  - name: Notifications__WebhookUrl
+    services: [pool]
+    note: >-
+      A web address the pool posts each message to as JSON, for an automation to act on, such as a Home
+      Assistant or n8n webhook. http:// works for a receiver on your own network. Leave empty for none.
+  - name: Notifications__WebhookSecret
+    services: [pool]
+    note: >-
+      Optional. When set, each webhook post carries an X-HashForge-Signature header (sha256= and the
+      HMAC-SHA256 of the body, made with this secret), so the receiver can check it came from your pool.
+  - name: Notifications__NotifyBlockFound
+    services: [pool]
+    default: "true"
+    options: ["true", "false"]
+    note: Send a message when the pool finds a block. On by default.
+  - name: Notifications__NotifyBestShare
+    services: [pool]
+    default: "true"
+    options: ["true", "false"]
+    note: Send a message when a pool beats its own best share so far. On by default.
+  - name: Notifications__NotifyWorkerBestShare
+    services: [pool]
+    default: "false"
+    options: ["true", "false"]
+    note: >-
+      Also send a message when any single worker beats its own best share. Off by default, because on a
+      busy pool it is a lot of messages. Combine with the addresses below to hear about your own machines.
+  - name: Notifications__NotifyAddresses
+    services: [pool]
+    note: >-
+      Bitcoin addresses whose best shares are announced, separated by commas. Leave empty for every
+      address. Blocks are always announced, whoever finds them.
+  - name: Notifications__WorkerBestShareMinDifficulty
+    services: [pool]
+    default: "0"
+    note: Worker best shares below this difficulty are not announced, which keeps a machine that has just connected quiet.
+  - name: Notifications__BestShareCooldownSeconds
+    services: [pool]
+    default: "60"
+    note: At most one best-share message per pool, and per worker, in this many seconds.
+
 widgets:
   - id: "pool"
     type: "four-stats"

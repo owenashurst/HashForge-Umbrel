@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: bitcoin
 name: HashForge
-version: "0.1.18"
+version: "0.1.19"
 tagline: Run your own Bitcoin mining pool, solo or shared
 description: >-
   HashForge is an open-source Bitcoin mining pool that runs on your own node. Point your miners at your
@@ -38,10 +38,10 @@ description: >-
   On umbrelOS a shared pool pays at most ten miners in each block, the ten with the most work, so that
   its blocks always fit within the space your Bitcoin node reserves for them.
 releaseNotes: >-
-  Notifications can now be set from the app's own settings: right-click the app, choose Settings, then
-  Advanced and Environment variables. The pool can message Discord or post JSON to a webhook, such as
-  a Home Assistant automation, when a block is found or a best share is set, and can be limited to
-  chosen addresses.
+  A miner that asks for a difficulty is no longer taken below it. It still starts there and is raised if
+  it turns out faster, but a slow spell no longer lowers it past what it asked for. Rig rental services
+  such as NiceHash need this: they stop an order when a pool goes below the difficulty they asked for.
+  A miner that asks for none is adjusted exactly as before.
 
 developer: Owen Ashurst
 website: https://github.com/owenashurst/HashForge
